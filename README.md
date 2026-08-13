@@ -20,10 +20,12 @@ Este proyecto consolida las etapas anteriores de la asignatura y agrega la etapa
 ## Archivo principal
 
 Abrir `index.html` en el navegador.
+o en GitPages https://noheliaaguero.github.io/proyecto-final/
 
 ## Formulario
 
 Abrir `solicitud.html`.
+o en GitPages https://noheliaaguero.github.io/proyecto-final/solicitud.html
 
 El formulario no necesita servidor para la demostración académica: valida los datos
 en el navegador y muestra un resumen de captura.
