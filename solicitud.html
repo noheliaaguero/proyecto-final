@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitud de Crédito | Sistema de Control</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <style>
+        .formulario-final{max-width:850px;margin:auto}
+        .formulario-final .fila{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+        .formulario-final .campo{display:flex;flex-direction:column;margin-bottom:4px}
+        .formulario-final .completo{grid-column:1/-1}
+        .formulario-final label{font-weight:bold;margin-bottom:6px}
+        .formulario-final input,.formulario-final select,.formulario-final textarea{
+            width:100%;padding:10px;border:1px solid #aac6e5;border-radius:5px;
+            font:inherit;box-sizing:border-box
+        }
+        .formulario-final input:focus,.formulario-final select:focus,.formulario-final textarea:focus{
+            outline:2px solid #7fb3e8;border-color:#4a90e2
+        }
+        .ayuda{font-size:.85rem;color:#60758c;margin-top:4px}
+        .aceptacion{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:8px}
+        .aceptacion input{width:auto!important;margin-top:5px}
+        #resultado{display:none;background:#e1f4e8;border-left:4px solid #3c9b5f;padding:15px;margin-top:20px;color:#245b35}
+        @media(max-width:650px){.formulario-final .fila{grid-template-columns:1fr}.formulario-final .completo{grid-column:auto}}
+    </style>
+</head>
+<body>
+<header>
+    <h1>Solicitud de Crédito</h1>
+    <p>Formulario web de captura de datos</p>
+</header>
+
+<nav aria-label="Navegación principal">
+    <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="inventario.html">Inventario</a></li>
+        <li><a href="ventas.html">Ventas</a></li>
+        <li><a href="clientes.html">Clientes</a></li>
+        <li><a href="reportes.html">Reportes</a></li>
+    </ul>
+</nav>
+
+<main>
+<section class="formulario-final">
+    <h2>Datos del solicitante</h2>
+    <p>Complete los campos solicitados. Los campos marcados con * son obligatorios.</p>
+
+    <form id="formSolicitud" action="#" method="post">
+        <div class="fila">
+            <div class="campo">
+                <label for="nombre">Nombre completo *</label>
+                <input type="text" id="nombre" name="nombre" minlength="3" maxlength="80"
+                       placeholder="Ej. María González" required>
+                <span class="ayuda">Entre 3 y 80 caracteres.</span>
+            </div>
+
+            <div class="campo">
+                <label for="identificacion">Documento de identidad *</label>
+                <input type="text" id="identificacion" name="identificacion"
+                       pattern="[A-Za-z0-9-]{5,20}" maxlength="20"
+                       placeholder="Ej. V-12345678" required>
+            </div>
+
+            <div class="campo">
+                <label for="correo">Correo electrónico *</label>
+                <input type="email" id="correo" name="correo"
+                       placeholder="correo@ejemplo.com" required>
+            </div>
+
+            <div class="campo">
+                <label for="telefono">Teléfono *</label>
+                <input type="tel" id="telefono" name="telefono"
+                       pattern="[0-9+() -]{7,20}" placeholder="+58 412 1234567" required>
+            </div>
+
+            <div class="campo">
+                <label for="ciudad">Ciudad *</label>
+                <input type="text" id="ciudad" name="ciudad"
+                       minlength="2" maxlength="50" placeholder="Ej. Valencia" required>
+            </div>
+
+            <div class="campo">
+                <label for="tipo">Tipo de solicitud *</label>
+                <select id="tipo" name="tipo" required>
+                    <option value="">Seleccione una opción</option>
+                    <option>Registro de cliente</option>
+                    <option>Solicitud de crédito</option>
+                    <option>Actualización de datos</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="ingresos">Ingresos mensuales</label>
+                <input type="number" id="ingresos" name="ingresos" min="0" step="0.01" placeholder="0.00">
+            </div>
+
+            <div class="campo">
+                <label for="monto">Monto solicitado</label>
+                <input type="number" id="monto" name="monto" min="0" step="0.01" placeholder="0.00">
+            </div>
+
+            <div class="campo">
+                <label for="plazo">Plazo solicitado</label>
+                <select id="plazo" name="plazo">
+                    <option value="">No aplica</option>
+                    <option>3 meses</option>
+                    <option>6 meses</option>
+                    <option>12 meses</option>
+                    <option>24 meses</option>
+                    <option>36 meses</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="empleo">Situación laboral *</label>
+                <select id="empleo" name="empleo" required>
+                    <option value="">Seleccione una opción</option>
+                    <option>Empleado dependiente</option>
+                    <option>Trabajador independiente</option>
+                    <option>Empresario</option>
+                    <option>Otro</option>
+                </select>
+            </div>
+
+            <div class="campo completo">
+                <label for="comentarios">Comentarios o información adicional</label>
+                <textarea id="comentarios" name="comentarios" rows="5" maxlength="500"
+                          placeholder="Escriba aquí información adicional..."></textarea>
+            </div>
+
+            <div class="campo completo">
+                <label class="aceptacion">
+                    <input type="checkbox" id="acepto" name="acepto" required>
+                    <span>Acepto que los datos suministrados sean utilizados para procesar esta solicitud. *</span>
+                </label>
+            </div>
+
+            <div class="campo completo">
+                <button class="button-link" type="submit">Enviar solicitud</button>
+                <button class="button-link" type="reset">Limpiar formulario</button>
+            </div>
+        </div>
+    </form>
+
+    <div id="resultado" role="status" aria-live="polite"></div>
+</section>
+
+<p><a class="back-link" href="index.html">← Volver al inicio</a></p>
+</main>
+
+<footer>
+    <p>© 2026 Sistema de Inventario y Ventas</p>
+</footer>
+
+<script src="js/formulario.js"></script>
+</body>
+</html>

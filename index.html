@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Control de Inventario y Ventas</title>
+    <meta name="description" content="Sistema corporativo para el control de inventario y ventas.">
+    <meta name="author" content="Nohelia">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body id="inicio">
+
+<header>
+    <h1>Sistema de Control de Inventario y Ventas</h1>
+    <p>Gestión eficiente de productos, clientes y ventas.</p>
+</header>
+
+<nav aria-label="Navegación principal">
+    <ul>
+        <!-- Enlace interno mediante ancla dentro del mismo archivo -->
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#productos">Inventario</a></li>
+        <li><a href="#ventas">Ventas</a></li>
+
+        <!-- Enlaces a otros archivos locales del sitio -->
+        <li><a href="clientes.html">Clientes</a></li>
+        <li><a href="reportes.html">Reportes</a></li>
+        <li><a href="solicitud.html">Solicitud de Crédito</a></li>
+    </ul>
+</nav>
+
+<main>
+    <section id="bienvenido">
+        <h2>Bienvenido</h2>
+        <p>
+            Este sistema permite administrar el inventario de una empresa,
+            registrar ventas, controlar productos y generar reportes de gestión.
+        </p>
+
+        <img src="img/inventario.jpg" alt="Inventario de productos">
+
+        <!-- Otros ejemplos de navegación interna -->
+        <p>
+            <a class="button-link" href="#productos">Ir a Productos</a>
+            <a class="button-link" href="#ventas">Ir a Resumen de Ventas</a>
+            <a class="button-link" href="#enlaces-externos">Ir a Portales Institucionales</a>
+        </p>
+    </section>
+
+    <hr>
+
+    <section id="productos">
+        <h2>Productos</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Producto</th>
+                    <th>Stock</th>
+                    <th>Precio</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>P001</td>
+                    <td>Laptop Dell</td>
+                    <td>15</td>
+                    <td>$850</td>
+                </tr>
+                <tr>
+                    <td>P002</td>
+                    <td>Monitor LG</td>
+                    <td>10</td>
+                    <td>$220</td>
+                </tr>
+                <tr>
+                    <td>P003</td>
+                    <td>Teclado Mecánico</td>
+                    <td>28</td>
+                    <td>$60</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Enlace local -->
+        <p><a class="button-link" href="inventario.html">Ver módulo completo de Inventario</a></p>
+    </section>
+
+    <section id="ventas">
+        <h2>Resumen de Ventas</h2>
+
+        <ul>
+            <li>Total de ventas: $1,500</li>
+            <li>Clientes atendidos: 25</li>
+            <li>Productos vendidos: 45</li>
+        </ul>
+
+        <!-- Enlace local -->
+        <p><a class="button-link" href="ventas.html">Ver módulo de Ventas</a></p>
+    </section>
+
+    <aside>
+        <h3>Información</h3>
+        <p>
+            Mantenga actualizado el inventario para evitar pérdidas y mejorar
+            la atención al cliente.
+        </p>
+    </aside>
+
+    <hr>
+
+    <section id="enlaces-externos">
+        <h2>Portales Institucionales</h2>
+        <div class="link-box">
+            <p>
+                Consulte directamente los portales oficiales relacionados con
+                el control fiscal y aduanero.
+            </p>
+
+            <!-- Enlaces externos: se abren en una pestaña nueva -->
+            <a class="button-link"
+               href="https://www.seniat.gob.ve/"
+               target="_blank"
+               rel="noopener noreferrer">
+                SENIAT - Portal Fiscal y Aduanero
+            </a>
+
+            <a class="button-link"
+               href="https://www.aduana.gob.ve/"
+               target="_blank"
+               rel="noopener noreferrer">
+                Portal Aduanero
+            </a>
+        </div>
+    </section>
+
+    <p>
+        <a href="#inicio">↑ Volver al inicio</a>
+    </p>
+</main>
+
+<footer>
+    <p>© 2026 Sistema de Inventario y Ventas</p>
+</footer>
+
+</body>
+</html>
